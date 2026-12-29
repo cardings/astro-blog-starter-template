@@ -3,7 +3,7 @@ const site = "https://lackinmedia.com";
 const siteName = "Lackinmedia";
 const title = `${siteName} | Blog, Shop Links & Updates`;
 const description =
-  "Lackinmedia: posts, updates and shop links in one place. Find us on Mercari, eBay, Instagram and Linktr.ee.";
+  "I post new finds, listings, and updates here — plus links to shop on Mercari and eBay, and follow along on Instagram and Linktr.ee.";
 
 const customLinks = [
   { name: 'Linktr.ee', url: 'https://linktr.ee/fnaw/', icon: 'web' },
@@ -84,9 +84,9 @@ const jsonLd = {
 
     <main id="top">
       <section class="hero">
-        <h1>{siteName}: posts, finds and where to shop</h1>
+        <h1>New finds, fresh posts, and everywhere to shop</h1>
         <p>{description}</p>
-        <a class="cta" href="#links">Find us online</a>
+        <a class="cta" href="#links">Shop the links</a>
       </section>
 
       <section id="links" aria-labelledby="links-h">
@@ -172,8 +172,12 @@ const jsonLd = {
       <section id="about" aria-labelledby="about-h">
         <h2 id="about-h">About {siteName}</h2>
         <p class="about">
-          {siteName} is where I share new finds, listings and updates. Follow along on the links above
-          to shop, and keep up with what's new.
+          {siteName} is where I share new finds, fresh listings, and behind-the-scenes updates.
+          Everything I'm selling lives on <strong>Mercari</strong> and <strong>eBay</strong>, and I post
+          daily-ish on <strong>Instagram</strong> — all my links are collected on
+          <strong>Linktr.ee</strong>. If you're here for a specific item, the shop links above are the
+          fastest way to grab it. If you just want to keep up with what's new, follow along on
+          Instagram or check back here for the latest posts.
         </p>
       </section>
     </main>
@@ -262,7 +266,7 @@ const jsonLd = {
       .post h3 { margin: 0 0 .25rem; color: #1e3a8a; }
       .post time { font-size: .85rem; color: #6b7280; }
 
-      .about { max-width: 40rem; margin: auto; text-align: center; color: #4b5563; }
+      .about { max-width: 44rem; margin: auto; text-align: center; color: #4b5563; }
       footer { text-align: center; padding: 2rem 1rem; background: #111827; color: #9ca3af; }
     </style>
   </body>
