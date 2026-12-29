@@ -86,7 +86,6 @@ const jsonLd = {
       <section class="hero">
         <h1>New finds, fresh posts, and everywhere to shop</h1>
         <p>{description}</p>
-        <a class="cta" href="#links">Shop the links</a>
       </section>
 
       <section id="links" aria-labelledby="links-h">
@@ -155,7 +154,7 @@ const jsonLd = {
       </section>
 
       <section id="posts" aria-labelledby="posts-h">
-        <h2 id="posts-h">Latest Posts</h2>
+        <h2 id="posts-h">New Finds &amp; Updates</h2>
         <div class="post-grid">
           {posts.map((p) => (
             <article class="post">
@@ -225,9 +224,7 @@ const jsonLd = {
       h2 { font-size: 1.8rem; margin: 0 0 1.5rem; text-align: center; }
 
       .hero { text-align: center; max-width: none; background: linear-gradient(135deg, #eff6ff, #f5f3ff); padding: 5rem 1.25rem; }
-      .hero p { max-width: 38rem; margin: 0 auto 1.5rem; color: #4b5563; }
-      .cta { display: inline-block; padding: .8rem 1.8rem; background: #007bff; color: #fff; border-radius: 999px; font-weight: 600; text-decoration: none; }
-      .cta:hover { background: #0062cc; }
+      .hero p { max-width: 38rem; margin: 0 auto; color: #4b5563; }
 
       .links-container { display: flex; flex-wrap: wrap; gap: 1.25rem; justify-content: center; }
       .link-btn {
