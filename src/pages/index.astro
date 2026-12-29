@@ -1,6 +1,7 @@
 ---
 const site = "https://lackinmedia.com";
 const siteName = "Lackinmedia";
+const personName = "Darin Dolechek";
 const title = `${siteName} | Shop Links, Posts & Live`;
 const description =
   "I post new finds, listings, and updates here — plus links to shop on Mercari and eBay, and follow along on Instagram and Linktr.ee.";
@@ -13,9 +14,9 @@ const customLinks = [
 ];
 
 // ---- Embed config (change these) ----
-const kickChannel = "darin";            // your Kick channel slug
-const instagramPostUrl = "https://www.instagram.com/p/CktNo_lJVdA/"; // full post/reel URL
-const instagramEmbedUrl = "https://www.instagram.com/p/CktNo_lJVdA/embed"; // same ID + /embed
+const kickChannel = "fnaw";            // your Kick channel slug
+const instagramPostUrl = "https://www.instagram.com/p/XXXXXXXXXXX/"; // full post/reel URL
+const instagramEmbedUrl = "https://www.instagram.com/p/XXXXXXXXXXX/embed"; // same ID + /embed
 
 const posts = [
   { title: "Welcome to Lackinmedia", date: "", excerpt: "What this site is about and what you can expect to find here." },
@@ -30,18 +31,34 @@ const fmt = (d?: string) =>
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Blog",
-  name: siteName,
-  url: site + "/",
-  description,
-  sameAs: customLinks.map((l) => l.url),
-  blogPost: posts.map((p) => ({
-    "@type": "BlogPosting",
-    headline: p.title,
-    ...(p.date ? { datePublished: p.date } : {}),
-    description: p.excerpt,
-    author: { "@type": "Organization", name: siteName },
-  })),
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": site + "/#person",
+      name: personName,
+      alternateName: "Darin",
+      url: site + "/",
+      description,
+      sameAs: customLinks.map((l) => l.url),
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": site + "/#profilepage",
+      url: site + "/",
+      name: `${personName} — ${siteName}`,
+      description,
+      mainEntity: { "@id": site + "/#person" },
+      isPartOf: { "@id": site + "/#website" },
+    },
+    {
+      "@type": "WebSite",
+      "@id": site + "/#website",
+      url: site + "/",
+      name: siteName,
+      description,
+      publisher: { "@id": site + "/#person" },
+    },
+  ],
 };
 ---
 
@@ -55,6 +72,10 @@ const jsonLd = {
     <link rel="canonical" href={site + "/"} />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#007bff" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
 
     <meta property="og:type" content="website" />
@@ -171,18 +192,18 @@ const jsonLd = {
       <section id="about" aria-labelledby="about-h">
         <h2 id="about-h">About {siteName}</h2>
         <p class="about">
-          {siteName} is where I share new finds, fresh listings, and behind-the-scenes updates.
-          Everything I'm selling lives on <strong>Mercari</strong> and <strong>eBay</strong>, and I post
-          daily-ish on <strong>Instagram</strong> — all my links are collected on
-          <strong>Linktr.ee</strong>. If you're here for a specific item, the shop links above are the
-          fastest way to grab it. If you just want to keep up with what's new, follow along on
-          Instagram or check back here for the latest posts.
+          I'm <strong>Darin Dolechek</strong>, and {siteName} is where I share new finds, fresh listings,
+          and behind-the-scenes updates. Everything I'm selling lives on <strong>Mercari</strong> and
+          <strong>eBay</strong>, and I post daily-ish on <strong>Instagram</strong> — all my links are
+          collected on <strong>Linktr.ee</strong>. If you're here for a specific item, the shop links
+          above are the fastest way to grab it. If you just want to keep up with what's new, follow
+          along on Instagram or check back here for the latest posts.
         </p>
       </section>
     </main>
 
     <footer>
-      <p>&copy; 2026 {siteName}. All rights reserved.</p>
+      <p>&copy; 2026 {siteName} — Darin Dolechek. All rights reserved.</p>
     </footer>
 
     <script>
