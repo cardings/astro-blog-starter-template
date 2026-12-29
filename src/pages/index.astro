@@ -13,13 +13,15 @@ const customLinks = [
 ];
 
 const posts = [
-  { title: "Welcome to Lackinmedia", date: "", excerpt: "What this site is about and what you can expect to find here." },
-  { title: "Latest listings and finds", date: "", excerpt: "A roundup of new items, with links to where you can grab them." },
-  { title: "Behind the scenes", date: "", excerpt: "How I source, test and list items, plus a few tips." },
+  { title: "Welcome to Lackinmedia", date: "{p.date && <time datetime={p.date}>{fmt(p.date)}</time>}", excerpt: "What this site is about and what you can expect to find here." },
+  { title: "Latest listings and finds", date: "{p.date && <time datetime={p.date}>{fmt(p.date)}</time>}", excerpt: "A roundup of new items, with links to where you can grab them." },
+  { title: "Behind the scenes", date: "{p.date && <time datetime={p.date}>{fmt(p.date)}</time>}", excerpt: "How I source, test and list items, plus a few tips." },
 ];
 
-const fmt = (d: string) =>
-  new Date(d + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+const fmt = (d?: string) =>
+  d
+    ? new Date(d + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
+    : "";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -31,7 +33,7 @@ const jsonLd = {
   blogPost: posts.map((p) => ({
     "@type": "BlogPosting",
     headline: p.title,
-    datePublished: p.date,
+    datePublished: ...(p.date ? { datePublished: p.date } : {}),
     description: p.excerpt,
     author: { "@type": "Organization", name: siteName },
   })),
