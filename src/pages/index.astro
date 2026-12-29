@@ -12,6 +12,11 @@ const customLinks = [
   { name: 'Instagram', url: 'https://www.instagram.com/dmtk', icon: 'instagram' },
 ];
 
+// ---- Embed config (change these) ----
+const kickChannel = "darin";            // your Kick channel slug
+const instagramPostUrl = "https://www.instagram.com/p/CktNo_lJVdA/"; // full post/reel URL
+const instagramEmbedUrl = "https://www.instagram.com/p/CktNo_lJVdA/embed"; // same ID + /embed
+
 const posts = [
   { title: "Welcome to Lackinmedia", date: "", excerpt: "What this site is about and what you can expect to find here." },
   { title: "Latest listings and finds", date: "", excerpt: "A roundup of new items, with links to where you can grab them." },
@@ -70,6 +75,7 @@ const jsonLd = {
         <a class="brand" href="#top">{siteName}</a>
         <ul>
           <li><a href="#links">Links</a></li>
+          <li><a href="#live">Live &amp; Social</a></li>
           <li><a href="#posts">Posts</a></li>
           <li><a href="#about">About</a></li>
         </ul>
@@ -101,6 +107,50 @@ const jsonLd = {
         </div>
         <div class="install-wrap">
           <button id="install-btn" class="install-prompt" style="display:none;">Add to Home Screen</button>
+        </div>
+      </section>
+
+      <section id="live" aria-labelledby="live-h">
+        <h2 id="live-h">Live &amp; Social</h2>
+        <div class="embed-grid">
+          <div class="embed-card">
+            <h3>Kick</h3>
+            <div class="embed-frame">
+              <iframe
+                src={`https://player.kick.com/${kickChannel}`}
+                title={`Kick stream - ${kickChannel}`}
+                frameborder="0"
+                scrolling="no"
+                allowfullscreen="true"
+                allow="autoplay; fullscreen; picture-in-picture"
+                loading="lazy">
+              </iframe>
+            </div>
+            <p class="embed-note">
+              <a href={`https://kick.com/${kickChannel}`} target="_blank" rel="noopener noreferrer">
+                Watch on Kick →
+              </a>
+            </p>
+          </div>
+
+          <div class="embed-card">
+            <h3>Instagram</h3>
+            <div class="embed-frame embed-frame--insta">
+              <iframe
+                src={instagramEmbedUrl}
+                title="Instagram post"
+                frameborder="0"
+                scrolling="no"
+                allowtransparency="true"
+                loading="lazy">
+              </iframe>
+            </div>
+            <p class="embed-note">
+              <a href={instagramPostUrl} target="_blank" rel="noopener noreferrer">
+                View on Instagram →
+              </a>
+            </p>
+          </div>
         </div>
       </section>
 
@@ -195,6 +245,17 @@ const jsonLd = {
       .install-wrap { text-align: center; margin-top: 1.5rem; }
       .install-prompt { padding: 1rem 2rem; background: #28a745; color: #fff; border: 0; border-radius: 12px; font-size: 1.1rem; cursor: pointer; box-shadow: 0 4px 12px rgba(40,167,69,.4); }
       .install-prompt:hover { background: #218838; }
+
+      /* ---- Embeds ---- */
+      .embed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem; }
+      .embed-card { border: 1px solid #e5e7eb; border-radius: 1rem; padding: 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+      .embed-card h3 { margin: 0 0 .75rem; color: #1e3a8a; text-align: center; }
+      .embed-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0b0b0b; border-radius: .75rem; overflow: hidden; }
+      .embed-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+      .embed-frame--insta { aspect-ratio: 4 / 5; background: #f3f4f6; }
+      .embed-note { text-align: center; margin: .75rem 0 0; font-size: .9rem; }
+      .embed-note a { color: #007bff; text-decoration: none; font-weight: 600; }
+      .embed-note a:hover { text-decoration: underline; }
 
       .post-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; }
       .post { border: 1px solid #e5e7eb; border-radius: 1rem; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
